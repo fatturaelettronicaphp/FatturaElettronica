@@ -1,0 +1,46 @@
+name: Weekly patch release
+
+on:
+  schedule:
+    # Monday at 08:00 UTC. Dependabot may finish later: pending patches roll over.
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: [.release-please-manifest.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-patch-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare weekly release PR or publish merged release
+        id: release
+        uses: googleapis/release-please-action@8b8fd2cc23b2e18957157a9d923d75aa0c6f6ad5 # v4
+        with:
+          token: ${{ secrets.MAINTENANCE_TOKEN }}
+          skip-github-pull-request: ${{ github.event_name == 'push' }}
+          skip-github-release: ${{ github.event_name != 'push' }}
+      - name: Enable auto-merge only for the next patch release
+        if: github.event_name != 'push' && steps.release.outputs.prs != ''
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          RELEASE_PRS: ${{ steps.release.outputs.prs }}
+        with:
+          github-token: ${{ secrets.MAINTENANCE_TOKEN }}
+          script: |
+            const { enableAutoMerge } = require('./.github/scripts/maintenance.cjs');
+            for (const pr of JSON.parse(process.env.RELEASE_PRS)) {
+              await enableAutoMerge({ github, context, core, number: pr.number,
+                release: true,
+                allowedFiles: ['CHANGELOG.md', 'VERSION', '.release-please-manifest.json', 'composer.json'] });
+            }
