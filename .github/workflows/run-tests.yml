@@ -47,7 +47,7 @@ jobs:
           composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction --no-suggest
 
       - name: Write Secret Test Invoices
-        if: github.event.pull_request.user.login != 'dependabot[bot]'
+        if: vars.RUN_PRIVATE_INVOICE_TESTS == 'true' && github.event.pull_request.user.login != 'dependabot[bot]'
         run: |
           if [ -n "$ENEL_INVOICE" ]; then
             mkdir -p tests/fixtures/private/

@@ -32,7 +32,11 @@ only production fixes create a release on their own.
 A separate token is needed so release PRs run CI automatically and their merge
 triggers the publication workflow. The Dependabot auto-merge workflow uses the token only for GitHub API calls
 and only checks out the trusted base revision; it never executes PR code.
-Dependabot PRs run the public invoice fixtures; private fixtures remain optional.
+The required suite runs public invoice fixtures. To also run the existing private
+invoice fixture on trusted PRs, set the repository variable
+`RUN_PRIVATE_INVOICE_TESTS=true` and provide a valid `ENEL_INVOICE` Actions secret.
+The current secret-backed fixture failed decoding on the hosted runners during
+validation; it is therefore opt-in. Dependabot PRs always use public fixtures.
 Missing tokens, protection or required CI cause automation to fail closed.
 
 ## Weekly releases
