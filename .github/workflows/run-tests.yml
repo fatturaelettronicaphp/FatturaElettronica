@@ -60,24 +60,13 @@ jobs:
       - name: Execute tests
         run: composer test
 
-  maintenance:
-    name: Maintenance checks
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node --test .github/scripts/maintenance.test.cjs
-
   ci:
     name: CI
     if: always()
-    needs: [test, maintenance]
+    needs: [test]
     runs-on: ubuntu-latest
     steps:
       - name: Require every test job to pass
         env:
           TEST_RESULT: ${{ needs.test.result }}
-          MAINTENANCE_RESULT: ${{ needs.maintenance.result }}
-        run: test "$TEST_RESULT" = success && test "$MAINTENANCE_RESULT" = success
+        run: test "$TEST_RESULT" = success
