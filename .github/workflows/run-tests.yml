@@ -60,13 +60,29 @@ jobs:
       - name: Execute tests
         run: composer test
 
+  locked-dependencies:
+    name: Locked dependencies - PHP 8.1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: dom, iconv, json, libxml, simplexml, openssl
+          coverage: none
+      - name: Install exact maintenance dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+      - name: Execute tests with the committed lockfile
+        run: composer test
+
   ci:
     name: CI
     if: always()
-    needs: [test]
+    needs: [test, locked-dependencies]
     runs-on: ubuntu-latest
     steps:
       - name: Require every test job to pass
         env:
           TEST_RESULT: ${{ needs.test.result }}
-        run: test "$TEST_RESULT" = success
+          LOCKED_RESULT: ${{ needs.locked-dependencies.result }}
+        run: test "$TEST_RESULT" = success && test "$LOCKED_RESULT" = success
