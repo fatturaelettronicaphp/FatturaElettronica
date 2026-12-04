@@ -57,7 +57,6 @@
     "scripts": {
         "test": "vendor/bin/phpunit",
         "docs:build": "vuepress build docs"
-
     },
     "config": {
         "sort-packages": true
