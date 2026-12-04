@@ -7,8 +7,8 @@ updates:
       day: monday
       time: '04:00'
       timezone: Europe/Rome
-    # There is no committed lockfile: update the manifest for in-range patches.
-    versioning-strategy: increase
+    # Keep supported Composer/PHP constraints intact; compare exact locked versions.
+    versioning-strategy: lockfile-only
     ignore:
       - dependency-name: '*'
         update-types:
