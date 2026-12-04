@@ -9,6 +9,17 @@ I cambiamenti essenziali a `FatturaElettronica` verranno documentati qui
 - Aggiornato il file xsd della fattura elettronica a 1.2.3
 - Aggiornato il file xsd della fattura semplificata a 1.0.2
 
+## [2.8.3](https://github.com/fatturaelettronicaphp/FatturaElettronica/compare/2.8.2...2.8.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ci:** complete protected maintenance merges ([43556d3](https://github.com/fatturaelettronicaphp/FatturaElettronica/commit/43556d31c863c522626933bb901a39171a9fe629))
+* **ci:** create individual Composer lockfile patch PRs ([d266387](https://github.com/fatturaelettronicaphp/FatturaElettronica/commit/d2663877bd03e3961807031c17404e051244e5ea))
+* **ci:** handle Composer metadata and refresh stale maintenance PRs ([6d1fa27](https://github.com/fatturaelettronicaphp/FatturaElettronica/commit/6d1fa27bf95d53df0b55ca0136555e673dfdb861))
+* **ci:** merge tested Dependabot lockfile patches after CI ([72f27ca](https://github.com/fatturaelettronicaphp/FatturaElettronica/commit/72f27ca429921329f4229553b1715642e2aace86))
+* **deps:** bump alcohol/iso4217 from 4.3.0 to 4.3.1 ([#134](https://github.com/fatturaelettronicaphp/FatturaElettronica/issues/134)) ([76bba15](https://github.com/fatturaelettronicaphp/FatturaElettronica/commit/76bba15b1604495d94a200ab8896b13834e2c2ff))
+
 ## 2.6.15
 - Fixed unwanted single quote during error parsing
 
