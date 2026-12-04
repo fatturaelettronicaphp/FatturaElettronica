@@ -10,6 +10,8 @@ function isNextPatch(current, next) {
 
 function patchChanges(before, after) {
   const changed = [];
+  const packageContent = pkg => JSON.stringify(Object.fromEntries(
+    Object.entries(pkg).filter(([key]) => key !== 'published-time')));
   const metadata = lock => Object.fromEntries(Object.entries(lock).filter(([key]) =>
     !['packages', 'packages-dev', 'plugin-api-version'].includes(key)));
   if (JSON.stringify(metadata(before)) !== JSON.stringify(metadata(after))) return null;
@@ -21,7 +23,7 @@ function patchChanges(before, after) {
       const old = oldPackages.get(pkg.name);
       if (!old) return null;
       if (old.version === pkg.version) {
-        if (JSON.stringify(old) !== JSON.stringify(pkg)) return null;
+        if (packageContent(old) !== packageContent(pkg)) return null;
         continue;
       }
       const version = value => /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(value);
@@ -130,6 +132,12 @@ async function enableAutoMerge({ github, context, core, number, allowedFiles, re
     }
   } else if (pr.user.login !== 'dependabot[bot]') {
     throw new Error('Only Dependabot dependency PRs may be auto-merged.');
+  }
+  if (pr.mergeable_state === 'behind') {
+    await github.rest.pulls.updateBranch({ ...repo, pull_number: number,
+      expected_head_sha: pr.head.sha });
+    core.info(`PR #${number}: updated from master; waiting for fresh CI.`);
+    return;
   }
   if (pr.auto_merge) return;
   // Ready PRs can be merged immediately through the protected API. GitHub still
