@@ -42,7 +42,7 @@
         "friendsofphp/php-cs-fixer": "^3.0",
         "larapack/dd": "^1.0",
         "nunomaduro/collision": "^5.11",
-        "phpunit/phpunit": "^9.0"
+        "phpunit/phpunit": "^13.4"
     },
     "autoload": {
         "psr-4": {
