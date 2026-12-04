@@ -1,0 +1,27 @@
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '04:00'
+      timezone: Europe/Rome
+    # There is no committed lockfile: update the manifest for in-range patches.
+    versioning-strategy: increase
+    ignore:
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-major
+    groups:
+      production-patches:
+        dependency-type: production
+        update-types: [patch]
+      development-patches:
+        dependency-type: development
+        update-types: [patch]
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope

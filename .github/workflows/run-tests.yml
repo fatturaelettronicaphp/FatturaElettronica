@@ -8,6 +8,9 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
@@ -15,17 +18,17 @@ jobs:
       fail-fast: true
       matrix:
         os: [ ubuntu-latest, windows-latest ]
-        php: [ 7.3, 7.4, 8.0, 8.1 ]
+        php: [ '7.3', '7.4', '8.0', '8.1' ]
         dependency-version: [ prefer-stable ]
 
     name: P${{ matrix.php }} - ${{ matrix.dependency-version }} - ${{ matrix.os }}
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Cache dependencies
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: ~/.composer/cache/files
           key: dependencies-php-${{ matrix.php }}-composer-${{ hashFiles('composer.json') }}
@@ -44,12 +47,26 @@ jobs:
           composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction --no-suggest
 
       - name: Write Secret Test Invoices
+        if: vars.RUN_PRIVATE_INVOICE_TESTS == 'true' && github.event.pull_request.user.login != 'dependabot[bot]'
         run: |
-          mkdir tests/fixtures/private/
-          echo $ENEL_INVOICE >> tests/fixtures/private/IT12345678910_0Efs6.xml.p7m
+          if [ -n "$ENEL_INVOICE" ]; then
+            mkdir -p tests/fixtures/private/
+            printf '%s\n' "$ENEL_INVOICE" > tests/fixtures/private/IT12345678910_0Efs6.xml.p7m
+          fi
         shell: bash
         env:
           ENEL_INVOICE : ${{secrets.ENEL_INVOICE}}
 
       - name: Execute tests
         run: composer test
+
+  ci:
+    name: CI
+    if: always()
+    needs: [test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every test job to pass
+        env:
+          TEST_RESULT: ${{ needs.test.result }}
+        run: test "$TEST_RESULT" = success

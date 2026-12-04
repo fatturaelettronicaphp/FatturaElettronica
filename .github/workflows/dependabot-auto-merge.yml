@@ -1,0 +1,36 @@
+name: Merge Dependabot patches
+
+on:
+  pull_request_target:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      # Only the trusted base branch is checked out, never the PR's code.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: dependabot/fetch-metadata@21025c705c08248db411dc16f3619e6b5f9ea21a # v2
+        id: metadata
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Enable auto-merge for Composer patches
+        if: >-
+          steps.metadata.outputs.package-ecosystem == 'composer' &&
+          steps.metadata.outputs.update-type == 'version-update:semver-patch'
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          github-token: ${{ secrets.MAINTENANCE_TOKEN }}
+          script: |
+            const { enableAutoMerge } = require('./.github/scripts/maintenance.cjs');
+            await enableAutoMerge({ github, context, core,
+              number: context.payload.pull_request.number,
+              allowedFiles: ['composer.json'] });
