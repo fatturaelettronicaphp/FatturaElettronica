@@ -40,7 +40,7 @@
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.0",
-        "larapack/dd": "^1.0",
+        "larapack/dd": "^1.1",
         "nunomaduro/collision": "^5.11",
         "phpunit/phpunit": "^9.0"
     },
