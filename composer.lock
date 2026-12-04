@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "alcohol/iso4217",
-            "version": "4.5.0",
+            "version": "4.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/alcohol/iso4217.git",
-                "reference": "f668d812c2928a19acaa5a4ef065fb9935a834a1"
+                "reference": "9ea65a1ce6979f2b973948982cba7e3c5f0edea3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/alcohol/iso4217/zipball/f668d812c2928a19acaa5a4ef065fb9935a834a1",
-                "reference": "f668d812c2928a19acaa5a4ef065fb9935a834a1",
+                "url": "https://api.github.com/repos/alcohol/iso4217/zipball/9ea65a1ce6979f2b973948982cba7e3c5f0edea3",
+                "reference": "9ea65a1ce6979f2b973948982cba7e3c5f0edea3",
                 "shasum": ""
             },
             "require": {
@@ -35,11 +35,7 @@
             "autoload": {
                 "psr-4": {
                     "Alcohol\\": "."
-                },
-                "exclude-from-classmap": [
-                    "/tests/",
-                    "/tools/"
-                ]
+                }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
@@ -52,7 +48,7 @@
                 }
             ],
             "description": "ISO 4217 PHP Library",
-            "homepage": "https://alcohol.github.io/iso4217/",
+            "homepage": "http://alcohol.github.io/iso4217/",
             "keywords": [
                 "4217",
                 "ISO 4217",
@@ -70,8 +66,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-02T13:39:19+00:00",
-            "published-time": "2026-11-02T13:40:13+00:00"
+            "time": "2026-01-02T09:46:17+00:00",
+            "published-time": "2026-01-02T09:52:26+00:00"
         },
         {
             "name": "league/iso3166",
