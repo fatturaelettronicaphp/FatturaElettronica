@@ -132,7 +132,16 @@ async function enableAutoMerge({ github, context, core, number, allowedFiles, re
     throw new Error('Only Dependabot dependency PRs may be auto-merged.');
   }
   if (pr.auto_merge) return;
-  // GitHub waits for required CI and enforces branch protection; never bypass it.
+  // Ready PRs can be merged immediately through the protected API. GitHub still
+  // enforces required checks and the exact head SHA; no admin bypass is used.
+  if (pr.mergeable_state === 'clean') {
+    const { data: result } = await github.rest.pulls.merge({ ...repo,
+      pull_number: number, sha: pr.head.sha, merge_method: 'squash' });
+    if (!result.merged) throw new Error(`PR #${number}: protected merge failed.`);
+    core.info(`PR #${number}: merged after required CI passed.`);
+    return;
+  }
+  // Otherwise GitHub waits for required CI and enforces branch protection.
   await github.graphql(`mutation($id: ID!) {
     enablePullRequestAutoMerge(input: {pullRequestId: $id, mergeMethod: SQUASH}) {
       pullRequest { number }
