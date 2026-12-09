@@ -2,6 +2,12 @@
 
 I cambiamenti essenziali a `FatturaElettronica` verranno documentati qui
 
+## [2.8.4](https://github.com/fatturaelettronicaphp/FatturaElettronica/compare/2.8.3...2.8.4) (2026-12-09)
+
+### Bug Fixes
+
+* **deps:** supporto a `league/iso3166 ^4.7`, mantenendo compatibilità con `^2.1 || ^3.0`.
+
 # 2.8.0
 - La libreria ora pulisce eventuali file temporanei generati durante il decoding
 
