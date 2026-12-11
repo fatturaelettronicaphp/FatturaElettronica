@@ -20,6 +20,9 @@ namespace FatturaElettronicaPhp\FatturaElettronica\Enums;
  * @method static self RF16()
  * @method static self RF17()
  * @method static self RF18()
+ * @method static self RF19()
+ * @method static self RF20()
+ * @method static self RF21()
  */
 class TaxRegime extends Enum
 {
