@@ -16,6 +16,8 @@ Il pacchetto viene installato attraverso composer, e richiede PHP 7.3+ o 8.0+
 composer require fatturaelettronicaphp/fattura-elettronica
 ```
 
+Per un controllo rapido senza configurare un progetto PHP: [valida una fattura XML o P7M online](https://socialistic.ai/en/skill/fatturaelettronica-a459fd?utm_source=github&utm_medium=readme&utm_campaign=20261208-gov-doc-application-prep&utm_content=hyperlink) (validazione su schema XSD; regole SdI escluse).
+
 ## Documentazione
 
 E' presente una documentazione estesa qui:
