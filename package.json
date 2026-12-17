@@ -10,7 +10,7 @@
   "dependencies": {
     "@vuepress/plugin-active-header-links": "^1.0",
     "@vuepress/theme-default": "^1.0",
-    "webpack-dev-middleware": "^3.6.0"
+    "webpack-dev-middleware": "^7.4.6"
   },
   "devDependencies": {
     "@vuepress/plugin-google-analytics": "^1.0",
