@@ -33,7 +33,7 @@ class TransmissionDataWriter extends AbstractHeaderWriter
 
         $datiTrasmissione->addChild('CodiceDestinatario', SimpleXmlExtended::sanitizeText((string)$recipientCode));
 
-        if ($this->document->getSenderPhone() !== null && $this->document->getSenderEmail() !== null) {
+        if ($this->document->getSenderPhone() !== null || $this->document->getSenderEmail() !== null) {
             $contacts = $datiTrasmissione->addChild('ContattiTrasmittente');
 
             if ($this->document->getSenderPhone() !== null) {
