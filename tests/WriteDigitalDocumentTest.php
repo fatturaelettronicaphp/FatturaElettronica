@@ -101,4 +101,19 @@ class WriteDigitalDocumentTest extends TestCase
         $this->assertTrue(file_exists($readFile . '/' . $eDocument->generatedFilename()));
         $this->assertStringContainsString("<Attachment/>", file_get_contents($readFile . '/' . $eDocument->generatedFilename()));
     }
+
+    /** @test */
+    public function writes_sender_contacts_when_only_one_of_phone_or_email_is_set()
+    {
+        $eDocument = DigitalDocument::parseFrom(__DIR__ . '/fixtures/IT01234567890_FPR02.xml');
+
+        foreach ([['0612345678', null], [null, 'sender@example.com']] as [$phone, $email]) {
+            $eDocument->setSenderPhone($phone)->setSenderEmail($email);
+
+            $generated = (new DigitalDocumentParser($eDocument->serialize()))->parse();
+
+            $this->assertSame($phone, $generated->getSenderPhone());
+            $this->assertSame($email, $generated->getSenderEmail());
+        }
+    }
 }
