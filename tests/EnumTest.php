@@ -15,6 +15,14 @@ class EnumTest extends TestCase
     }
 
     /** @test */
+    public function tax_regime_rf21_is_supported()
+    {
+        // Specifiche tecniche 1.10 (XSD 1.2.4 / 1.0.3), in uso dall'11 gennaio 2027
+        $this->assertEquals('RF21', Enums\TaxRegime::RF21()->value);
+        $this->assertEquals('RF21', (string) (new \FatturaElettronicaPhp\FatturaElettronica\Supplier())->setTaxRegime('RF21')->getTaxRegime());
+    }
+
+    /** @test */
     public function extracts_enums_from_xsd()
     {
         $this->assertCount(24, Enums\VatNature::values());
@@ -27,7 +35,7 @@ class EnumTest extends TestCase
         $this->assertCount(22, Enums\FundType::values());
         $this->assertCount(23, Enums\PaymentMethod::values());
         $this->assertCount(3, Enums\PaymentTerm::values());
-        $this->assertCount(19, Enums\TaxRegime::values());
+        $this->assertCount(20, Enums\TaxRegime::values());
         $this->assertCount(3, Enums\TransmissionFormat::values());
         $this->assertCount(3, Enums\VatEligibility::values());
         $this->assertCount(2, Enums\WoundUpType::values());
