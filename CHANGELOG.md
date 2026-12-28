@@ -2,6 +2,13 @@
 
 I cambiamenti essenziali a `FatturaElettronica` verranno documentati qui
 
+## [2.8.5](https://github.com/fatturaelettronicaphp/FatturaElettronica/compare/2.8.4...2.8.5) (2026-12-28)
+
+
+### Bug Fixes
+
+* write sender contacts when only phone or only email is set ([#152](https://github.com/fatturaelettronicaphp/FatturaElettronica/issues/152)) ([369673e](https://github.com/fatturaelettronicaphp/FatturaElettronica/commit/369673e30544484d6df2f694028fb74ae22ac414))
+
 ## [2.8.4](https://github.com/fatturaelettronicaphp/FatturaElettronica/compare/2.8.3...2.8.4) (2026-12-09)
 
 ### Bug Fixes
